@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Evidencias - Reporte Capítulo 5: Imágenes en Docker</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:24px;color:#111}
+    h1,h2{color:#0b5}
+    pre{background:#f4f4f4;padding:12px;border-radius:6px;overflow:auto}
+    .files{margin:12px 0}
+    .note{background:#fff8db;border-left:4px solid #f1c40f;padding:12px;border-radius:4px}
+    a{color:#0366d6}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    @media (max-width:800px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <h1>Evidencias: Imágenes en Docker (Capítulo 5)</h1>
+
+  <p>Estado: La ejecución de pruebas Docker se completó en tu máquina. Los archivos de salida se guardaron en la carpeta <code>docker_report_outputs</code> del proyecto.</p>
+
+  <h2>Archivos generados</h2>
+  <div class="files">
+    <ul>
+      <li><a href="./docker_report_outputs/images_before.txt">images_before.txt</a> — listado de imágenes antes de las pruebas</li>
+      <li><a href="./docker_report_outputs/search_nginx.txt">search_nginx.txt</a> — resultado de <code>docker search nginx</code></li>
+      <li><a href="./docker_report_outputs/pull_nginx.txt">pull_nginx.txt</a> — salida de <code>docker pull nginx</code></li>
+      <li><a href="./docker_report_outputs/history_nginx.txt">history_nginx.txt</a> — historial de la imagen nginx</li>
+      <li><a href="./docker_report_outputs/nginx_backup.tar">nginx_backup.tar</a> — backup (tar) de la imagen nginx</li>
+      <li><a href="./docker_report_outputs/rmi_nginx.txt">rmi_nginx.txt</a> — salida de eliminación de imagen</li>
+      <li><a href="./docker_report_outputs/load_nginx.txt">load_nginx.txt</a> — carga desde backup</li>
+      <li><a href="./docker_report_outputs/containers.txt">containers.txt</a> — lista de contenedores (incluye el contenedor usado para commit)</li>
+      <li><a href="./docker_report_outputs/commit_output.txt">commit_output.txt</a> — salida de <code>docker commit</code></li>
+      <li><a href="./docker_report_outputs/ubuntu_apt_update.txt">ubuntu_apt_update.txt</a> — salida de <code>apt-get update</code> ejecutado dentro del contenedor</li>
+      <li><a href="./docker_report_outputs/images_after_tag.txt">images_after_tag.txt</a> — listado de imágenes tras el etiquetado</li>
+      <li><a href="./docker_report_outputs/pull_nginx.txt">pull_nginx.txt</a> (duplicado)</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    Consejo: para que los enlaces funcionen cuando subas esta carpeta a la web, asegúrate de subir también la carpeta <code>docker_report_outputs</code> y mantener la estructura relativa (el archivo HTML espera encontrar los ficheros en <code>./docker_report_outputs/</code>).
+  </div>
+
+  <h2>Cómo usar este HTML como evidencia</h2>
+  <ol>
+    <li>Verifica localmente abriendo este archivo en un navegador: <code>report_evidence.html</code>.</li>
+    <li>Si vas a publicar en la web (por ejemplo GitHub Pages), sube todo el repositorio manteniendo la carpeta <code>docker_report_outputs</code>.</li>
+    <li>Opcional: agrega capturas de pantalla a <code>docker_report_outputs/images/</code> y enlázalas en esta página. Ejemplo de etiqueta para insertar una imagen:
+      <pre>&lt;img src="./docker_report_outputs/images/docker_images_before.png" alt="docker images" style="max-width:100%;border:1px solid #ddd"/&gt;</pre>
+    </li>
+    <li>Revisa los archivos .txt directamente desde la web (o descárgalos) para incluir extractos en tu documento PDF.</li>
+  </ol>
+
+  <h2>Resumen de comandos ejecutados</h2>
+  <pre>
+docker images
+docker search nginx
+docker pull nginx
+docker history nginx
+docker save -o nginx_backup.tar nginx
+docker rmi -f nginx
+docker load -i nginx_backup.tar
+docker run -d --name temp_ubuntu_for_commit ubuntu sleep infinity
+docker exec temp_ubuntu_for_commit bash -lc "apt-get update -y"
+docker commit <container_id> mi_ubuntu_modificada
+docker tag mi_ubuntu_modificada <tu_usuario>/mi_ubuntu_modificada:v1
+  </pre>
+
+  <h2>Próximos pasos sugeridos</h2>
+  <ul>
+    <li>Si quieres publicar la imagen en Docker Hub: haz <code>docker login</code> y luego <code>docker push &lt;tu_usuario&gt;/mi_ubuntu_modificada:v1</code>. No incluyas credenciales en las capturas.</li>
+    <li>Si necesitas, puedo generar un borrador del reporte en Markdown con referencias a estas evidencias.</li>
+  </ul>
+
+  <footer style="margin-top:30px;color:#666;font-size:0.9em">Generado automáticamente para evidencias del reporte. Abre y verifica los enlaces locales antes de publicar.</footer>
+</body>
+</html>
